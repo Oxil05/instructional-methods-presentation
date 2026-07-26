@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Instructional Methods, Techniques and Strategies | Presentation</title>
-  <meta name="description" content="Interactive presentation on Instructional Methods, Techniques and Strategies created by Group 5 (BSIT-31A).">
+  <meta name="description" content="Interactive presentation on Instructional Methods, Techniques and Strategies - Group 5 (BSIT-31A).">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -18,27 +18,27 @@
 </head>
 <body class="theme-dark">
 
-  <!-- Application Header -->
+  <!-- Top App Navigation Header -->
   <header class="app-header">
     <div class="header-left">
       <div class="brand-badge">
         <i class="fa-solid fa-graduation-cap"></i>
-        <span>BSIT-31A | Group 5</span>
+        <span>Group 5 | BSIT-31A</span>
       </div>
-      <h1 class="presentation-title">Instructional Methods, Techniques and Strategies</h1>
+      <h1 class="presentation-title" id="headerTitle">Instructional Methods, Techniques & Strategies</h1>
     </div>
 
     <div class="header-center">
       <div class="slide-badge" id="slideBadge">
-        Slide <span id="currentSlideNum">1</span> of <span id="totalSlidesNum">34</span>
+        Slide <span id="currentSlideNum">1</span> of <span id="totalSlidesNum">25</span>
       </div>
     </div>
 
     <div class="header-right">
-      <!-- Mode Toggle -->
-      <button class="btn btn-toggle-mode" id="btnToggleMode" title="Toggle Visual Slide / Text View (Hotkey: T)">
-        <i class="fa-solid fa-eye"></i>
-        <span id="modeLabel">Visual Mode</span>
+      <!-- Toggle Original Canva HD vs Custom HTML Design -->
+      <button class="btn btn-toggle-mode" id="btnToggleDesign" title="Toggle Custom HTML Layout / Original Canva Slide (Hotkey: T)">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span id="designLabel">Custom HTML Design</span>
       </button>
 
       <!-- Auto Play Button -->
@@ -58,37 +58,60 @@
     </div>
   </header>
 
+  <!-- Top Slide Progress Line -->
+  <div class="top-progress-bar" id="topProgressBar">
+    <div class="top-progress-fill" id="topProgressFill"></div>
+  </div>
+
   <!-- Main Presentation Container -->
   <main class="presentation-container" id="presentationContainer">
     
-    <!-- Navigation Buttons Side Overlays -->
+    <!-- Left Navigation Button -->
     <button class="nav-arrow nav-prev" id="btnPrevSlide" title="Previous Slide (Left Arrow)">
       <i class="fa-solid fa-chevron-left"></i>
     </button>
-    
+
+    <!-- Right Navigation Button -->
     <button class="nav-arrow nav-next" id="btnNextSlide" title="Next Slide (Right Arrow)">
       <i class="fa-solid fa-chevron-right"></i>
     </button>
 
-    <!-- Slide Stage -->
+    <!-- Presentation Stage -->
     <div class="slide-stage" id="slideStage">
       
-      <!-- Visual Image Slide View -->
-      <div class="slide-view visual-mode active" id="visualSlideView">
-        <img id="activeSlideImage" src="assets/slides/slide_01.png" alt="Slide 1" />
+      <!-- Custom Designed HTML Slide View -->
+      <div class="slide-card custom-design-mode active" id="customSlideView">
+        <div class="slide-content-wrapper">
+          
+          <!-- Slide Left Info Column -->
+          <div class="slide-left-col">
+            <div class="slide-header-area">
+              <span class="section-tag" id="slideSectionTag">TEACHING METHODS</span>
+              <h2 class="slide-title" id="slideTitle">Loading...</h2>
+              <p class="slide-subtitle" id="slideSubtitle"></p>
+            </div>
+
+            <div class="slide-bullets-area" id="slideBulletsArea">
+              <!-- Bullet items populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Slide Right Media/Image Column -->
+          <div class="slide-right-col">
+            <div class="media-frame" id="mediaFrame">
+              <img id="slideMainImage" src="" alt="Slide Graphic" />
+              <div class="media-caption" id="mediaCaption">
+                <i class="fa-solid fa-image"></i> Extracted Graphic Asset
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
 
-      <!-- Interactive Text & Structured Data View -->
-      <div class="slide-view text-mode" id="textSlideView">
-        <div class="text-slide-card">
-          <div class="text-slide-header">
-            <span class="slide-category-tag" id="textSlideTag">Slide 1</span>
-            <h2 id="textSlideHeading">Instructional Methods, Techniques and Strategies</h2>
-          </div>
-          <div class="text-slide-body" id="textSlideBody">
-            <!-- Populated via JS -->
-          </div>
-        </div>
+      <!-- Original Canva HD Visual View -->
+      <div class="slide-card original-canva-mode" id="originalSlideView">
+        <img id="originalCanvaImage" src="" alt="Original Canva Slide" />
       </div>
 
     </div>
@@ -97,30 +120,24 @@
 
   <!-- Bottom Control Dock -->
   <footer class="app-footer">
-    <!-- Progress Bar -->
-    <div class="progress-bar-container" id="progressBarContainer" title="Click to jump to position">
-      <div class="progress-bar-fill" id="progressBarFill"></div>
-    </div>
-
-    <!-- Controls Row -->
     <div class="footer-controls">
       <div class="footer-left">
         <button class="btn btn-sm" id="btnFirstSlide" title="First Slide (Home)">
           <i class="fa-solid fa-backward-step"></i>
         </button>
-        <button class="btn btn-sm" id="btnPrevDock" title="Previous (Left Arrow)">
+        <button class="btn btn-sm" id="btnPrevDock" title="Previous Slide">
           <i class="fa-solid fa-chevron-left"></i> Prev
         </button>
       </div>
 
       <div class="footer-center">
-        <button class="btn btn-sm btn-primary" id="btnToggleThumbs" title="Toggle Thumbnail Strip">
+        <button class="btn btn-sm btn-primary" id="btnToggleThumbs" title="Toggle Slide Gallery">
           <i class="fa-solid fa-images"></i> Slides Gallery
         </button>
       </div>
 
       <div class="footer-right">
-        <button class="btn btn-sm" id="btnNextDock" title="Next (Right Arrow)">
+        <button class="btn btn-sm" id="btnNextDock" title="Next Slide">
           Next <i class="fa-solid fa-chevron-right"></i>
         </button>
         <button class="btn btn-sm" id="btnLastSlide" title="Last Slide (End)">
@@ -139,9 +156,9 @@
 
   <!-- Grid View Modal -->
   <div class="modal-backdrop" id="gridModal">
-    <div class="modal-content modal-large">
+    <div class="modal-content">
       <div class="modal-header">
-        <h2><i class="fa-solid fa-grip"></i> All Slides Overview (34 Slides)</h2>
+        <h2><i class="fa-solid fa-grip"></i> Presentation Grid Overview</h2>
         <button class="btn-close" id="btnCloseGridModal">&times;</button>
       </div>
       <div class="modal-body">

@@ -1,31 +1,32 @@
 /* ==========================================================================
-   Instructional Methods, Techniques and Strategies Presentation - CSS
+   Instructional Methods, Techniques and Strategies - Custom Presentation CSS
    ========================================================================== */
 
 :root {
-  --bg-dark: #090d16;
-  --bg-card: #111827;
-  --bg-card-hover: #1f2937;
-  --bg-header: rgba(15, 23, 42, 0.85);
+  --bg-dark: #060b13;
+  --bg-card: #0d1527;
+  --bg-card-alt: #131f37;
+  --bg-header: rgba(6, 11, 19, 0.88);
   
-  --primary-emerald: #10b981;
-  --primary-hover: #059669;
-  --primary-light: #34d399;
-  --primary-glow: rgba(16, 185, 129, 0.35);
+  --emerald-primary: #10b981;
+  --emerald-hover: #059669;
+  --emerald-light: #34d399;
+  --emerald-glow: rgba(16, 185, 129, 0.35);
+  --emerald-accent-bg: rgba(16, 185, 129, 0.12);
   
-  --text-main: #f9fafb;
-  --text-muted: #9ca3af;
-  --text-subtle: #6b7280;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
   
   --border-color: rgba(255, 255, 255, 0.1);
-  --border-active: #10b981;
+  --border-emerald: rgba(16, 185, 129, 0.4);
   
   --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
   
   --header-height: 64px;
-  --footer-height: 68px;
-  --transition-speed: 0.3s;
+  --footer-height: 60px;
 }
 
 * {
@@ -45,7 +46,7 @@ html, body {
 }
 
 /* ==========================================================================
-   Header Bar
+   App Header & Progress Line
    ========================================================================== */
 
 .app-header {
@@ -55,7 +56,7 @@ html, body {
   right: 0;
   height: var(--header-height);
   background: var(--bg-header);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
@@ -74,23 +75,24 @@ html, body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(16, 185, 129, 0.15);
-  color: var(--primary-light);
-  padding: 0.35rem 0.75rem;
+  background: var(--emerald-accent-bg);
+  color: var(--emerald-light);
+  padding: 0.35rem 0.8rem;
   border-radius: 20px;
   font-size: 0.8rem;
-  font-weight: 600;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-weight: 700;
+  border: 1px solid var(--border-emerald);
 }
 
 .presentation-title {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 450px;
+  max-width: 480px;
 }
 
 .header-center {
@@ -99,12 +101,12 @@ html, body {
 }
 
 .slide-badge {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-color);
-  padding: 0.4rem 1rem;
+  padding: 0.4rem 1.1rem;
   border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   color: var(--text-main);
   letter-spacing: 0.5px;
 }
@@ -115,14 +117,32 @@ html, body {
   gap: 0.6rem;
 }
 
-/* Buttons */
+/* Top Progress Bar */
+.top-progress-bar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  z-index: 101;
+}
 
+.top-progress-fill {
+  height: 100%;
+  width: 4%;
+  background: linear-gradient(90deg, #059669, #10b981, #34d399);
+  box-shadow: 0 0 12px var(--emerald-glow);
+  transition: width 0.3s ease;
+}
+
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 8px;
   font-family: var(--font-body);
   font-size: 0.85rem;
@@ -131,17 +151,12 @@ html, body {
   border: 1px solid var(--border-color);
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-main);
-  transition: all var(--transition-speed) ease;
+  transition: all 0.25s ease;
 }
 
 .btn:hover {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
-}
-
-.btn:active {
-  transform: translateY(0);
 }
 
 .btn-icon {
@@ -152,70 +167,70 @@ html, body {
 }
 
 .btn-primary {
-  background: var(--primary-emerald);
-  border-color: var(--primary-hover);
+  background: var(--emerald-primary);
+  border-color: var(--emerald-hover);
   color: #fff;
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
-  box-shadow: 0 0 15px var(--primary-glow);
+  background: var(--emerald-hover);
+  box-shadow: 0 0 15px var(--emerald-glow);
 }
 
 .btn-toggle-mode.active {
-  background: rgba(16, 185, 129, 0.2);
-  border-color: var(--primary-emerald);
-  color: var(--primary-light);
+  background: var(--emerald-accent-bg);
+  border-color: var(--emerald-primary);
+  color: var(--emerald-light);
 }
 
 .btn-icon.active {
-  background: var(--primary-emerald);
-  border-color: var(--primary-emerald);
+  background: var(--emerald-primary);
+  border-color: var(--emerald-primary);
   color: #fff;
-  box-shadow: 0 0 12px var(--primary-glow);
+  box-shadow: 0 0 12px var(--emerald-glow);
 }
 
 .btn-sm {
-  padding: 0.4rem 0.8rem;
+  padding: 0.35rem 0.75rem;
   font-size: 0.8rem;
 }
 
 /* ==========================================================================
-   Presentation Main Canvas Stage
+   Main Slide Stage & Presentation Card Layout
    ========================================================================== */
 
 .presentation-container {
   position: absolute;
-  top: var(--header-height);
+  top: calc(var(--header-height) + 4px);
   bottom: var(--footer-height);
   left: 0;
   right: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #030712;
+  background-color: #030710;
+  padding: 1.5rem;
   overflow: hidden;
 }
 
-/* Navigation Side Arrows */
-
+/* Side Navigation Arrows */
 .nav-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   width: 52px;
   height: 72px;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(13, 21, 39, 0.75);
   border: 1px solid var(--border-color);
   color: #fff;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 20;
+  z-index: 50;
   transition: all 0.25s ease;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
 }
 
 .nav-prev {
@@ -233,137 +248,193 @@ html, body {
 }
 
 .nav-arrow:hover {
-  background: var(--primary-emerald);
+  background: var(--emerald-primary);
   color: #fff;
-  box-shadow: 0 0 20px var(--primary-glow);
-
+  box-shadow: 0 0 20px var(--emerald-glow);
 }
 
-.nav-prev:hover {
-  transform: translateY(-50%) translateX(4px);
-}
-
-.nav-next:hover {
-  transform: translateY(-50%) translateX(-4px);
-}
-
-/* Slide Stage Box */
-
+/* Slide Stage */
 .slide-stage {
   width: 100%;
+  max-width: 1400px;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
   position: relative;
 }
 
-.slide-view {
+/* Slide Cards */
+.slide-card {
   width: 100%;
   height: 100%;
   display: none;
-  align-items: center;
-  justify-content: center;
   opacity: 0;
-  transition: opacity 0.35s ease-in-out, transform 0.35s ease-in-out;
+  transition: opacity 0.35s ease, transform 0.35s ease;
   transform: scale(0.98);
 }
 
-.slide-view.active {
+.slide-card.active {
   display: flex;
   opacity: 1;
   transform: scale(1);
 }
 
-/* Visual Mode (Image Slide) */
-
-.visual-mode img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 2px rgba(255, 255, 255, 0.1);
-  transition: transform 0.3s ease;
-}
-
-/* Text View Mode */
-
-.text-mode {
-  align-items: flex-start;
-  overflow-y: auto;
-  padding: 2rem;
-}
-
-.text-slide-card {
-  width: 100%;
-  max-width: 1000px;
+/* Custom Design Mode Layout */
+.custom-design-mode {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 2.5rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8), 0 0 2px rgba(255, 255, 255, 0.05);
+  overflow-y: auto;
 }
 
-.text-slide-header {
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 1.2rem;
-  margin-bottom: 1.5rem;
+.slide-content-wrapper {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: center;
 }
 
-.slide-category-tag {
+/* Title Slide Special Layout */
+.slide-card.title-layout .slide-content-wrapper {
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+
+.slide-left-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.slide-header-area {
+  margin-bottom: 1.8rem;
+}
+
+.section-tag {
   display: inline-block;
-  background: rgba(16, 185, 129, 0.15);
-  color: var(--primary-light);
-  padding: 0.3rem 0.8rem;
+  background: var(--emerald-accent-bg);
+  color: var(--emerald-light);
+  padding: 0.35rem 0.9rem;
   border-radius: 12px;
   font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 0.5rem;
-
-}
-
-.text-slide-header h2 {
-  font-family: var(--font-heading);
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--text-main);
-
-  line-height: 1.3;
-}
-
-.text-slide-body {
-  font-size: 1.15rem;
-  line-height: 1.7;
-  color: #e5e7eb;
-}
-
-.text-slide-body p {
-  margin-bottom: 1.2rem;
-}
-
-.text-slide-body ul {
-  list-style-type: none;
-  padding-left: 0;
-}
-
-.text-slide-body li {
-  position: relative;
-  padding-left: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid var(--border-emerald);
   margin-bottom: 0.8rem;
 }
 
-.text-slide-body li::before {
-  content: '✦';
-  position: absolute;
-  left: 0;
-  color: var(--primary-emerald);
+.slide-title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+
+.slide-subtitle {
+  font-size: 1.15rem;
+  color: var(--emerald-light);
+  font-weight: 500;
+}
+
+/* Bullets Area */
+.slide-bullets-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bullet-card {
+  background: var(--bg-card-alt);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 4px solid var(--emerald-primary);
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
   font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.bullet-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.bullet-card strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Slide Right Media Column */
+.slide-right-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.media-frame {
+  width: 100%;
+  height: 100%;
+  max-height: 540px;
+  background: #030712;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.media-frame img {
+  max-width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.media-caption {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Original Canva Slide Mode */
+.original-canva-mode {
+  align-items: center;
+  justify-content: center;
+}
+
+.original-canva-mode img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
 }
 
 /* ==========================================================================
-   Footer Dock & Progress Bar
+   Footer Dock & Thumbnail Strip
    ========================================================================== */
 
 .app-footer {
@@ -372,35 +443,15 @@ html, body {
   left: 0;
   right: 0;
   background: var(--bg-header);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px);
   border-top: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   z-index: 100;
 }
 
-.progress-bar-container {
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  cursor: pointer;
-  position: relative;
-}
-
-.progress-bar-container:hover {
-  height: 8px;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  width: 3%;
-  background: linear-gradient(90deg, #10b981, #34d399);
-  box-shadow: 0 0 10px var(--primary-glow);
-  transition: width 0.25s ease;
-}
-
 .footer-controls {
-  height: calc(var(--footer-height) - 6px);
+  height: var(--footer-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -414,19 +465,17 @@ html, body {
 }
 
 /* Collapsible Thumbnail Drawer */
-
 .thumbnail-drawer {
   max-height: 0;
   overflow: hidden;
-  background: #090d16;
-  border-top: 0px solid var(--border-color);
+  background: #060b13;
   transition: max-height 0.35s ease, padding 0.35s ease;
 }
 
 .thumbnail-drawer.open {
   max-height: 140px;
   padding: 0.75rem 1rem;
-  border-top-width: 1px;
+  border-top: 1px solid var(--border-color);
 }
 
 .thumbnail-strip {
@@ -434,7 +483,6 @@ html, body {
   gap: 0.8rem;
   overflow-x: auto;
   padding-bottom: 0.4rem;
-  scroll-behavior: smooth;
 }
 
 .thumbnail-strip::-webkit-scrollbar {
@@ -449,21 +497,20 @@ html, body {
 .thumb-item {
   flex: 0 0 160px;
   height: 90px;
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
   position: relative;
   cursor: pointer;
   border: 2px solid transparent;
+  background: var(--bg-card);
   transition: all 0.25s ease;
-  background: #111827;
 }
 
 .thumb-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.7;
-  transition: opacity 0.25s ease;
+  opacity: 0.75;
 }
 
 .thumb-item:hover img {
@@ -471,8 +518,8 @@ html, body {
 }
 
 .thumb-item.active {
-  border-color: var(--primary-emerald);
-  box-shadow: 0 0 12px var(--primary-glow);
+  border-color: var(--emerald-primary);
+  box-shadow: 0 0 12px var(--emerald-glow);
 }
 
 .thumb-item.active img {
@@ -483,7 +530,7 @@ html, body {
   position: absolute;
   bottom: 4px;
   right: 4px;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(0, 0, 0, 0.8);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
@@ -502,7 +549,7 @@ html, body {
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
   z-index: 1000;
   display: none;
   align-items: center;
@@ -517,7 +564,7 @@ html, body {
 .modal-content {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 20px;
   width: 100%;
   max-width: 1200px;
   max-height: 85vh;
@@ -538,8 +585,8 @@ html, body {
 .modal-header h2 {
   font-family: var(--font-heading);
   font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--text-main);
+  font-weight: 700;
+  color: #fff;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -551,7 +598,6 @@ html, body {
   color: var(--text-muted);
   font-size: 1.8rem;
   cursor: pointer;
-  transition: color 0.2s ease;
 }
 
 .btn-close:hover {
@@ -566,29 +612,28 @@ html, body {
 
 .grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 1.2rem;
 }
 
 .grid-card {
-  background: #1f2937;
-  border-radius: 10px;
+  background: var(--bg-card-alt);
+  border-radius: 12px;
   overflow: hidden;
   border: 2px solid transparent;
   cursor: pointer;
   transition: all 0.25s ease;
-  position: relative;
 }
 
 .grid-card:hover {
   transform: translateY(-4px);
+  border-color: var(--emerald-primary);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-  border-color: rgba(16, 185, 129, 0.5);
 }
 
 .grid-card.active {
-  border-color: var(--primary-emerald);
-  box-shadow: 0 0 15px var(--primary-glow);
+  border-color: var(--emerald-primary);
+  box-shadow: 0 0 15px var(--emerald-glow);
 }
 
 .grid-card-img {
@@ -598,34 +643,35 @@ html, body {
 }
 
 .grid-card-info {
-  padding: 0.6rem 0.8rem;
+  padding: 0.8rem;
   background: rgba(15, 23, 42, 0.9);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
 }
 
 .grid-card-num {
-  color: var(--primary-light);
+  color: var(--emerald-light);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.grid-card-title {
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Responsive adjustments */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .slide-content-wrapper {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .slide-title {
+    font-size: 1.6rem;
+  }
   .presentation-title {
     display: none;
-  }
-  .nav-arrow {
-    width: 40px;
-    height: 60px;
-    font-size: 1.1rem;
-  }
-  .modal-content {
-    max-height: 95vh;
-    padding: 1rem;
-  }
-  .grid-container {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }

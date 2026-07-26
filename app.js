@@ -1,57 +1,58 @@
 /* ==========================================================================
-   Instructional Methods, Techniques and Strategies - Application Script
+   Instructional Methods, Techniques and Strategies - Application Engine
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   let slidesData = [];
   let currentSlideIndex = 0;
-  let isVisualMode = true;
+  let isCustomDesignMode = true;
   let isAutoPlay = false;
   let autoPlayTimer = null;
-  const AUTO_PLAY_INTERVAL = 6000; // 6 seconds per slide
+  const AUTO_PLAY_INTERVAL = 7000;
 
   // DOM Elements
   const currentSlideNumEl = document.getElementById('currentSlideNum');
   const totalSlidesNumEl = document.getElementById('totalSlidesNum');
-  const activeSlideImage = document.getElementById('activeSlideImage');
-  const textSlideView = document.getElementById('textSlideView');
-  const visualSlideView = document.getElementById('visualSlideView');
-  const textSlideTag = document.getElementById('textSlideTag');
-  const textSlideHeading = document.getElementById('textSlideHeading');
-  const textSlideBody = document.getElementById('textSlideBody');
-  const progressBarFill = document.getElementById('progressBarFill');
-  const progressBarContainer = document.getElementById('progressBarContainer');
+  const slideSectionTag = document.getElementById('slideSectionTag');
+  const slideTitle = document.getElementById('slideTitle');
+  const slideSubtitle = document.getElementById('slideSubtitle');
+  const slideBulletsArea = document.getElementById('slideBulletsArea');
+  const slideMainImage = document.getElementById('slideMainImage');
+  const originalCanvaImage = document.getElementById('originalCanvaImage');
+  const topProgressFill = document.getElementById('topProgressFill');
 
-  // Controls & Buttons
+  // Views & Controls
+  const customSlideView = document.getElementById('customSlideView');
+  const originalSlideView = document.getElementById('originalSlideView');
   const btnPrevSlide = document.getElementById('btnPrevSlide');
   const btnNextSlide = document.getElementById('btnNextSlide');
   const btnPrevDock = document.getElementById('btnPrevDock');
   const btnNextDock = document.getElementById('btnNextDock');
   const btnFirstSlide = document.getElementById('btnFirstSlide');
   const btnLastSlide = document.getElementById('btnLastSlide');
-  const btnToggleMode = document.getElementById('btnToggleMode');
-  const modeLabel = document.getElementById('modeLabel');
+  const btnToggleDesign = document.getElementById('btnToggleDesign');
+  const designLabel = document.getElementById('designLabel');
   const btnAutoPlay = document.getElementById('btnAutoPlay');
   const btnGridModal = document.getElementById('btnGridModal');
   const btnFullscreen = document.getElementById('btnFullscreen');
   const btnToggleThumbs = document.getElementById('btnToggleThumbs');
 
-  // Drawers & Modals
+  // Drawer & Modal Elements
   const thumbnailDrawer = document.getElementById('thumbnailDrawer');
   const thumbnailStrip = document.getElementById('thumbnailStrip');
   const gridModal = document.getElementById('gridModal');
   const gridContainer = document.getElementById('gridContainer');
   const btnCloseGridModal = document.getElementById('btnCloseGridModal');
 
-  // Fetch Slides Data
-  fetch('slides.json')
+  // Load Custom Presentation Slides Data
+  fetch('custom_slides.json')
     .then(res => res.json())
     .then(data => {
       slidesData = data;
       initApp();
     })
     .catch(err => {
-      console.error('Error loading slides.json:', err);
+      console.error('Error loading custom_slides.json:', err);
     });
 
   function initApp() {
@@ -62,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupEventListeners();
   }
 
-  // Render Slide
+  // Navigate to Slide Index
   function goToSlide(index) {
     if (index < 0) index = 0;
     if (index >= slidesData.length) index = slidesData.length - 1;
@@ -70,43 +71,32 @@ document.addEventListener('DOMContentLoaded', () => {
     currentSlideIndex = index;
     const slide = slidesData[currentSlideIndex];
 
-    // Update Counter & Badge
+    // Update Counter & Top Progress Bar
     currentSlideNumEl.textContent = slide.id;
-
-    // Update Progress Bar
     const progressPercent = ((currentSlideIndex + 1) / slidesData.length) * 100;
-    progressBarFill.style.width = `${progressPercent}%`;
+    topProgressFill.style.width = `${progressPercent}%`;
 
-    // Fade effect transition
-    activeSlideImage.style.opacity = '0';
-    setTimeout(() => {
-      activeSlideImage.src = slide.image;
-      activeSlideImage.style.opacity = '1';
-    }, 150);
+    // Populate Custom Layout Slide Content
+    slideSectionTag.textContent = slide.section || 'INSTRUCTIONAL METHODS';
+    slideTitle.textContent = slide.title || '';
+    slideSubtitle.textContent = slide.subtitle || '';
 
-    // Update Text View Content
-    textSlideTag.textContent = `Slide ${slide.id} of ${slidesData.length}`;
-    
-    if (slide.texts && slide.texts.length > 0) {
-      textSlideHeading.textContent = slide.texts[0];
-      
-      let htmlContent = '';
-      if (slide.texts.length > 1) {
-        htmlContent += '<ul>';
-        for (let i = 1; i < slide.texts.length; i++) {
-          htmlContent += `<li>${escapeHtml(slide.texts[i])}</li>`;
-        }
-        htmlContent += '</ul>';
-      } else {
-        htmlContent = `<p>${escapeHtml(slide.texts[0])}</p>`;
-      }
-      textSlideBody.innerHTML = htmlContent;
-    } else {
-      textSlideHeading.textContent = `Slide ${slide.id}`;
-      textSlideBody.innerHTML = `<p>High Definition Slide View ${slide.id}</p>`;
+    // Render Bullets
+    slideBulletsArea.innerHTML = '';
+    if (slide.bullets && slide.bullets.length > 0) {
+      slide.bullets.forEach(bullet => {
+        const bulletCard = document.createElement('div');
+        bulletCard.className = 'bullet-card';
+        bulletCard.innerHTML = formatBulletText(bullet);
+        slideBulletsArea.appendChild(bulletCard);
+      });
     }
 
-    // Update Thumbnails selection
+    // Set Images (Custom Raw Image vs Original Slide PNG)
+    slideMainImage.src = slide.image || `assets/slides/slide_${slide.id.toString().padStart(2, '0')}.png`;
+    originalCanvaImage.src = `assets/slides/slide_${slide.id.toString().padStart(2, '0')}.png`;
+
+    // Update Thumbnails Active State
     updateActiveThumbnails();
   }
 
@@ -114,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentSlideIndex < slidesData.length - 1) {
       goToSlide(currentSlideIndex + 1);
     } else if (isAutoPlay) {
-      goToSlide(0); // loop around in autoplay
+      goToSlide(0);
     }
   }
 
@@ -124,6 +114,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Format Bullet Text for Rich Display
+  function formatBulletText(text) {
+    // If text starts with a number or letter prefix like '1. ', 'a. ', bold it
+    const prefixMatch = text.match(/^([0-9]+\.|\w\.|•|-)\s*(.*)/);
+    if (prefixMatch) {
+      return `<strong>${escapeHtml(prefixMatch[1])}</strong> ${escapeHtml(prefixMatch[2])}`;
+    }
+    return escapeHtml(text);
+  }
+
   // Render Thumbnail Strip
   function renderThumbnails() {
     thumbnailStrip.innerHTML = '';
@@ -131,13 +131,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const thumb = document.createElement('div');
       thumb.className = `thumb-item ${idx === currentSlideIndex ? 'active' : ''}`;
       thumb.dataset.index = idx;
+      const imgPath = slide.image || `assets/slides/slide_${slide.id.toString().padStart(2, '0')}.png`;
       thumb.innerHTML = `
-        <img src="${slide.image}" alt="Slide ${slide.id}" loading="lazy">
+        <img src="${imgPath}" alt="Slide ${slide.id}" loading="lazy">
         <span class="thumb-number">${slide.id}</span>
       `;
-      thumb.addEventListener('click', () => {
-        goToSlide(idx);
-      });
+      thumb.addEventListener('click', () => goToSlide(idx));
       thumbnailStrip.appendChild(thumb);
     });
   }
@@ -163,17 +162,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Render Grid Modal
+  // Render Grid Overview Modal
   function renderGridModal() {
     gridContainer.innerHTML = '';
     slidesData.forEach((slide, idx) => {
       const card = document.createElement('div');
       card.className = `grid-card ${idx === currentSlideIndex ? 'active' : ''}`;
+      const imgPath = slide.image || `assets/slides/slide_${slide.id.toString().padStart(2, '0')}.png`;
       card.innerHTML = `
-        <img class="grid-card-img" src="${slide.image}" alt="Slide ${slide.id}" loading="lazy" />
+        <img class="grid-card-img" src="${imgPath}" alt="Slide ${slide.id}" loading="lazy" />
         <div class="grid-card-info">
-          <span class="grid-card-num">Slide ${slide.id}</span>
-          <span class="grid-card-title">${slide.texts[0] ? escapeHtml(slide.texts[0].substring(0, 25)) + '...' : ''}</span>
+          <span class="grid-card-num">Slide ${slide.id} • ${slide.section}</span>
+          <div class="grid-card-title">${escapeHtml(slide.title)}</div>
         </div>
       `;
       card.addEventListener('click', () => {
@@ -184,9 +184,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Event Listeners
+  // Setup Event Listeners
   function setupEventListeners() {
-    // Navigation Click Events
     btnNextSlide.addEventListener('click', nextSlide);
     btnPrevSlide.addEventListener('click', prevSlide);
     btnNextDock.addEventListener('click', nextSlide);
@@ -194,39 +193,23 @@ document.addEventListener('DOMContentLoaded', () => {
     btnFirstSlide.addEventListener('click', () => goToSlide(0));
     btnLastSlide.addEventListener('click', () => goToSlide(slidesData.length - 1));
 
-    // Progress Bar Click Jump
-    progressBarContainer.addEventListener('click', (e) => {
-      const rect = progressBarContainer.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const ratio = clickX / rect.width;
-      const targetIndex = Math.floor(ratio * slidesData.length);
-      goToSlide(targetIndex);
-    });
-
-    // View Mode Toggle (Visual vs Structured Text)
-    btnToggleMode.addEventListener('click', toggleViewMode);
-
-    // Auto Play Toggle
+    btnToggleDesign.addEventListener('click', toggleDesignMode);
     btnAutoPlay.addEventListener('click', toggleAutoPlay);
-
-    // Grid View Modal
     btnGridModal.addEventListener('click', openGridModal);
     btnCloseGridModal.addEventListener('click', closeGridModal);
+
     gridModal.addEventListener('click', (e) => {
       if (e.target === gridModal) closeGridModal();
     });
 
-    // Fullscreen Toggle
     btnFullscreen.addEventListener('click', toggleFullscreen);
 
-    // Thumbnail Drawer Toggle
     btnToggleThumbs.addEventListener('click', () => {
       thumbnailDrawer.classList.toggle('open');
     });
 
-    // Keyboard Shortcuts
+    // Keyboard Hotkeys
     document.addEventListener('keydown', (e) => {
-      // Ignore key events if inside modal or typing in input
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
       switch (e.key) {
@@ -260,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
           break;
         case 't':
         case 'T':
-          toggleViewMode();
+          toggleDesignMode();
           break;
         case 'a':
         case 'A':
@@ -272,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Touch Swipe Support for Mobile & Tablets
+    // Touch Swipe Gesture Support
     let touchStartX = 0;
     let touchEndX = 0;
     const stage = document.getElementById('presentationContainer');
@@ -281,23 +264,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     stage.addEventListener('touchend', (e) => {
       touchEndX = e.changedTouches[0].screenX;
-      if (touchStartX - touchEndX > 50) nextSlide(); // Swipe left
-      if (touchEndX - touchStartX > 50) prevSlide(); // Swipe right
+      if (touchStartX - touchEndX > 50) nextSlide();
+      if (touchEndX - touchStartX > 50) prevSlide();
     }, { passive: true });
   }
 
-  function toggleViewMode() {
-    isVisualMode = !isVisualMode;
-    if (isVisualMode) {
-      visualSlideView.classList.add('active');
-      textSlideView.classList.remove('active');
-      modeLabel.textContent = 'Visual Mode';
-      btnToggleMode.classList.remove('active');
+  function toggleDesignMode() {
+    isCustomDesignMode = !isCustomDesignMode;
+    if (isCustomDesignMode) {
+      customSlideView.classList.add('active');
+      originalSlideView.classList.remove('active');
+      designLabel.textContent = 'Custom HTML Design';
+      btnToggleDesign.classList.remove('active');
     } else {
-      visualSlideView.classList.remove('active');
-      textSlideView.classList.add('active');
-      modeLabel.textContent = 'Text Mode';
-      btnToggleMode.classList.add('active');
+      customSlideView.classList.remove('active');
+      originalSlideView.classList.add('active');
+      designLabel.textContent = 'Original Canva HD';
+      btnToggleDesign.classList.add('active');
     }
   }
 

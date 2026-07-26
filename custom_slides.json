@@ -1,0 +1,320 @@
+[
+  {
+    "id": 1,
+    "section": "COVER",
+    "title": "INSTRUCTIONAL METHODS, TECHNIQUES AND STRATEGIES",
+    "subtitle": "Group - 5 | BSIT-31A",
+    "date": "2026 July 27",
+    "type": "title-slide",
+    "presenters": "Group - 5 (BSIT-31A)",
+    "bullets": [
+      "Presented by Group - 5",
+      "BSIT-31A",
+      "July 27, 2026"
+    ],
+    "image": "assets/raw_images/image_01.jpg"
+  },
+  {
+    "id": 2,
+    "section": "OBJECTIVES",
+    "title": "LEARNING OBJECTIVES",
+    "subtitle": "Upon successful completion of this module, you will be able to:",
+    "type": "objectives-slide",
+    "bullets": [
+      "1. Distinguish the difference between methods, techniques and strategies in teaching.",
+      "2. Identify the role of these methods and strategies used in teaching.",
+      "3. Identify which method is the best choice for a given topic.",
+      "4. Be familiarized with the devices used in teaching.",
+      "5. Create sample devices for teaching, e.g. video lesson and animated PowerPoint Presentation.",
+      "6. Develop ability in presenting their lessons in the future."
+    ],
+    "image": "assets/raw_images/image_03.jpg"
+  },
+  {
+    "id": 3,
+    "section": "TEACHING METHODS",
+    "title": "TEACHING METHODS",
+    "subtitle": "HOW WE TEACH THIS CONTENT",
+    "type": "concept-slide",
+    "bullets": [
+      "Method in common usage refers to a procedure that one follows in order to attain an objective.",
+      "The systematic way of doing something. It implies an orderly and logical arrangement of steps.",
+      "It is more procedural and structured in nature."
+    ],
+    "image": "assets/raw_images/image_04.jpg"
+  },
+  {
+    "id": 4,
+    "section": "TEACHING METHODS",
+    "title": "A. Lecture Method",
+    "subtitle": "Clarification of Information to Large Groups",
+    "type": "content-slide",
+    "bullets": [
+      "A clarification of information to a large group in a short period of time.",
+      "Lecture consists of an oral presentation by an expert.",
+      "It is resorted to when tackling a special topic, hence the need for an expert on the content."
+    ],
+    "image": "assets/raw_images/image_07.png"
+  },
+  {
+    "id": 5,
+    "section": "TEACHING METHODS",
+    "title": "B. Demonstration / Performance Method",
+    "subtitle": "Modeling Skills First",
+    "type": "content-slide",
+    "bullets": [
+      "A method where the teacher illustrates a general principle using a concrete, real example, essentially modeling the skill first.",
+      "The students then get to practice that same skill themselves, based on what they just saw."
+    ],
+    "image": "assets/raw_images/image_08.jpg"
+  },
+  {
+    "id": 6,
+    "section": "TEACHING METHODS",
+    "title": "C. Discussion Method",
+    "subtitle": "Two-Way Interaction",
+    "type": "content-slide",
+    "bullets": [
+      "A common method used for exploring attitudes and opinions, rather than just facts.",
+      "It's meant to be a free, two-way exchange between teacher and students pulling out their interpretations, questions, and opinions, not just a one-way lecture."
+    ],
+    "image": "assets/raw_images/image_09.jpg"
+  },
+  {
+    "id": 7,
+    "section": "TEACHING METHODS",
+    "title": "D. Case Study Method",
+    "subtitle": "In-Depth Real-World Investigation",
+    "type": "content-slide",
+    "bullets": [
+      "An in-depth investigation of a single subject, group, organization, or event in its real-world context.",
+      "The case study method is primarily aimed at the application of general principles to specific instances or at the analysis and evaluation of the situation."
+    ],
+    "image": "assets/raw_images/image_10.jpg"
+  },
+  {
+    "id": 8,
+    "section": "TEACHING METHODS",
+    "title": "E. Pairs or Small Group Works",
+    "subtitle": "Collaborative Application",
+    "type": "content-slide",
+    "bullets": [
+      "These methods are generally used as a part of a larger course rather than as the only teaching method.",
+      "In these situations, students work in pairs or small groups on problems of application and analysis."
+    ],
+    "image": "assets/raw_images/image_11.jpg"
+  },
+  {
+    "id": 9,
+    "section": "TEACHING METHODS",
+    "title": "F. Field Studies Method",
+    "subtitle": "Natural Real-World Learning",
+    "type": "content-slide",
+    "bullets": [
+      "A qualitative research method where data is collected in natural, real-world settings rather than in a controlled laboratory.",
+      "Example: Field Trip."
+    ],
+    "image": "assets/raw_images/image_12.jpg"
+  },
+  {
+    "id": 10,
+    "section": "TEACHING METHODS",
+    "title": "G. Simulation Method",
+    "subtitle": "Imitation of Real Processes",
+    "type": "content-slide",
+    "bullets": [
+      "An imitation of a real process or concept.",
+      "Examples: Simulation Games or virtual labs."
+    ],
+    "image": "assets/raw_images/image_13.jpg"
+  },
+  {
+    "id": 11,
+    "section": "TEACHING METHODS",
+    "title": "H. Role Playing Method",
+    "subtitle": "Dramatic Enactment of Learning",
+    "type": "content-slide",
+    "bullets": [
+      "Role Playing as an approach is one of the dramatic ways of presenting learning episodes.",
+      "This approach is action-filled because it consists of an enactment by the students."
+    ],
+    "image": "assets/raw_images/image_14.png"
+  },
+  {
+    "id": 12,
+    "section": "TEACHING TECHNIQUES",
+    "title": "TEACHING TECHNIQUES",
+    "subtitle": "THE SPECIFIC STEPS & TRICKS WE FOLLOW",
+    "type": "concept-slide",
+    "bullets": [
+      "Teaching techniques are such steps teachers follow when we teach.",
+      "This refers to the teacher's style or tricks to accomplish an immediate objective.",
+      "It is personal, tactical, and immediate in nature."
+    ],
+    "image": "assets/raw_images/image_16.png"
+  },
+  {
+    "id": 13,
+    "section": "TEACHING TECHNIQUES",
+    "title": "General Techniques",
+    "subtitle": "Essential Classroom Tools",
+    "type": "content-slide",
+    "bullets": [
+      "a. Question and Answer (Knowledge building)",
+      "b. Drill (Skill and habit formation)"
+    ],
+    "image": "assets/raw_images/image_18.png"
+  },
+  {
+    "id": 14,
+    "section": "TEACHING TECHNIQUES",
+    "title": "Factors in Choosing Techniques",
+    "subtitle": "What Influences the Teacher's Choice?",
+    "type": "content-slide",
+    "bullets": [
+      "1. The Subject Matter: The technique must align with the nature of what you are teaching.",
+      "2. The Students (Nature and Maturity): Tailored to age, learning readiness, and cognitive level."
+    ],
+    "image": "assets/raw_images/image_19.jpg"
+  },
+  {
+    "id": 15,
+    "section": "TEACHING TECHNIQUES",
+    "title": "Rules Governing the Use of Techniques",
+    "subtitle": "Guidelines for Effective Application",
+    "type": "content-slide",
+    "bullets": [
+      "\u2022 It is a Means to an End: Technique should never be the ultimate goal of the lesson.",
+      "\u2022 Must be Purposeful: Directly support the lesson objectives.",
+      "\u2022 Adaptable & Flexible: Adjusted according to classroom response."
+    ],
+    "image": "assets/raw_images/image_20.jpg"
+  },
+  {
+    "id": 16,
+    "section": "TEACHING STRATEGIES",
+    "title": "STRATEGY OF TEACHING",
+    "subtitle": "WHY WE TEACH THIS WAY",
+    "type": "concept-slide",
+    "bullets": [
+      "Teaching Strategies explain why we teach this way.",
+      "Long-term plan of action designed to achieve a major or overall learning goal.",
+      "Combines methods and techniques into a cohesive framework."
+    ],
+    "image": "assets/raw_images/image_21.jpg"
+  },
+  {
+    "id": 17,
+    "section": "TEACHING STRATEGIES",
+    "title": "1. Direct Instruction Strategy",
+    "subtitle": "Teacher-Led Explicit Teaching",
+    "type": "content-slide",
+    "bullets": [
+      "A method where the teacher illustrates a general principle using concrete examples.",
+      "Provides explicit, structured instruction, guided practice, and independent application."
+    ],
+    "image": "assets/raw_images/image_23.png"
+  },
+  {
+    "id": 18,
+    "section": "TEACHING STRATEGIES",
+    "title": "2. Collaborative Learning Strategy",
+    "subtitle": "Peer Interaction & Group Synergy",
+    "type": "content-slide",
+    "bullets": [
+      "Students work together in small teams to capitalize on one another's resources and skills.",
+      "Promotes teamwork, communication, and shared problem-solving."
+    ],
+    "image": "assets/raw_images/image_24.png"
+  },
+  {
+    "id": 19,
+    "section": "TEACHING STRATEGIES",
+    "title": "3. Inquiry-Based Learning Strategy",
+    "subtitle": "Student Investigation & Curiosity",
+    "type": "content-slide",
+    "bullets": [
+      "Emphasizes the student's role in the learning process by encouraging them to explore material, ask questions, and share ideas.",
+      "Encourages active discovery rather than passive listening."
+    ],
+    "image": "assets/raw_images/image_26.png"
+  },
+  {
+    "id": 20,
+    "section": "TEACHING STRATEGIES",
+    "title": "4. Differentiated Instruction Strategy",
+    "subtitle": "Addressing Diverse Learner Needs",
+    "type": "content-slide",
+    "bullets": [
+      "Tailoring instruction to meet individual student needs, interests, and readiness levels.",
+      "Varying content, process, products, or learning environment."
+    ],
+    "image": "assets/raw_images/image_28.png"
+  },
+  {
+    "id": 21,
+    "section": "ASSESSMENT",
+    "title": "ASSESSMENT STRATEGIES",
+    "subtitle": "FORMATIVE & SUMMATIVE EVALUATION",
+    "type": "concept-slide",
+    "bullets": [
+      "Techniques used to check student understanding during and after instruction.",
+      "Examples include: exit tickets, conferences, quick writes, and whiteboard responses.",
+      "3-2-1 Prompt: Ask students to write down 3 things learned, 2 interesting facts, and 1 remaining question."
+    ],
+    "image": "assets/raw_images/image_30.jpg"
+  },
+  {
+    "id": 22,
+    "section": "TEACHING DEVICES",
+    "title": "TEACHING DEVICES",
+    "subtitle": "TOOLS & MEDIA FOR INSTRUCTION",
+    "type": "concept-slide",
+    "bullets": [
+      "A teaching aid or tool used to facilitate instruction.",
+      "Helps teachers present lessons more effectively.",
+      "Examples: projector, books, chalk, videos, PowerPoint presentations."
+    ],
+    "image": "assets/raw_images/image_32.jpg"
+  },
+  {
+    "id": 23,
+    "section": "TEACHING DEVICES",
+    "title": "Purposes of Teaching Devices",
+    "subtitle": "Why Use Teaching Aids?",
+    "type": "content-slide",
+    "bullets": [
+      "\u2022 Capture students' attention.",
+      "\u2022 Stimulate imagination.",
+      "\u2022 Improve understanding and memory retention.",
+      "\u2022 Simplify complex concepts visually."
+    ],
+    "image": "assets/raw_images/image_33.jpg"
+  },
+  {
+    "id": 24,
+    "section": "TEACHING DEVICES",
+    "title": "Types of Teaching Devices",
+    "subtitle": "Material vs Mental Devices",
+    "type": "content-slide",
+    "bullets": [
+      "1. Material Devices: Physical teaching tools (e.g. blackboards, charts, models, projectors, digital media).",
+      "2. Mental Devices: Cognitive tools (e.g. questions, analogies, metaphors, stories, group tasks)."
+    ],
+    "image": "assets/raw_images/image_35.png"
+  },
+  {
+    "id": 25,
+    "section": "SUMMARY",
+    "title": "COMPARISON & SUMMARY",
+    "subtitle": "METHODS VS TECHNIQUES VS STRATEGIES",
+    "type": "summary-slide",
+    "bullets": [
+      "\u2022 METHOD (How We Teach): Systematic procedure & steps (e.g., Lecture, Demo, Discussion, Case Study).",
+      "\u2022 TECHNIQUE (Style & Tricks): Specific action or trick used to achieve immediate goal (e.g., Q&A, Drill).",
+      "\u2022 STRATEGY (Why We Teach This Way): Overarching plan combining methods & techniques (e.g., Direct, Inquiry, Collaborative, Differentiated).",
+      "\u2022 DEVICES (Tools Used): Aids & materials used to support instruction (e.g., Material & Mental devices)."
+    ],
+    "image": "assets/raw_images/image_40.jpg"
+  }
+]

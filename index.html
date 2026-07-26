@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructional Methods, Techniques and Strategies | Presentation</title>
+  <meta name="description" content="Interactive presentation on Instructional Methods, Techniques and Strategies created by Group 5 (BSIT-31A).">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+  <!-- Application Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-badge">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>BSIT-31A | Group 5</span>
+      </div>
+      <h1 class="presentation-title">Instructional Methods, Techniques and Strategies</h1>
+    </div>
+
+    <div class="header-center">
+      <div class="slide-badge" id="slideBadge">
+        Slide <span id="currentSlideNum">1</span> of <span id="totalSlidesNum">34</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- Mode Toggle -->
+      <button class="btn btn-toggle-mode" id="btnToggleMode" title="Toggle Visual Slide / Text View (Hotkey: T)">
+        <i class="fa-solid fa-eye"></i>
+        <span id="modeLabel">Visual Mode</span>
+      </button>
+
+      <!-- Auto Play Button -->
+      <button class="btn btn-icon" id="btnAutoPlay" title="Auto-Play Slideshow (Hotkey: A)">
+        <i class="fa-solid fa-play"></i>
+      </button>
+
+      <!-- Grid Overview Button -->
+      <button class="btn btn-icon" id="btnGridModal" title="Grid View (Hotkey: G)">
+        <i class="fa-solid fa-grip"></i>
+      </button>
+
+      <!-- Fullscreen Button -->
+      <button class="btn btn-icon" id="btnFullscreen" title="Fullscreen (Hotkey: F)">
+        <i class="fa-solid fa-expand"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Presentation Container -->
+  <main class="presentation-container" id="presentationContainer">
+    
+    <!-- Navigation Buttons Side Overlays -->
+    <button class="nav-arrow nav-prev" id="btnPrevSlide" title="Previous Slide (Left Arrow)">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    
+    <button class="nav-arrow nav-next" id="btnNextSlide" title="Next Slide (Right Arrow)">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- Slide Stage -->
+    <div class="slide-stage" id="slideStage">
+      
+      <!-- Visual Image Slide View -->
+      <div class="slide-view visual-mode active" id="visualSlideView">
+        <img id="activeSlideImage" src="assets/slides/slide_01.png" alt="Slide 1" />
+      </div>
+
+      <!-- Interactive Text & Structured Data View -->
+      <div class="slide-view text-mode" id="textSlideView">
+        <div class="text-slide-card">
+          <div class="text-slide-header">
+            <span class="slide-category-tag" id="textSlideTag">Slide 1</span>
+            <h2 id="textSlideHeading">Instructional Methods, Techniques and Strategies</h2>
+          </div>
+          <div class="text-slide-body" id="textSlideBody">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Bottom Control Dock -->
+  <footer class="app-footer">
+    <!-- Progress Bar -->
+    <div class="progress-bar-container" id="progressBarContainer" title="Click to jump to position">
+      <div class="progress-bar-fill" id="progressBarFill"></div>
+    </div>
+
+    <!-- Controls Row -->
+    <div class="footer-controls">
+      <div class="footer-left">
+        <button class="btn btn-sm" id="btnFirstSlide" title="First Slide (Home)">
+          <i class="fa-solid fa-backward-step"></i>
+        </button>
+        <button class="btn btn-sm" id="btnPrevDock" title="Previous (Left Arrow)">
+          <i class="fa-solid fa-chevron-left"></i> Prev
+        </button>
+      </div>
+
+      <div class="footer-center">
+        <button class="btn btn-sm btn-primary" id="btnToggleThumbs" title="Toggle Thumbnail Strip">
+          <i class="fa-solid fa-images"></i> Slides Gallery
+        </button>
+      </div>
+
+      <div class="footer-right">
+        <button class="btn btn-sm" id="btnNextDock" title="Next (Right Arrow)">
+          Next <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button class="btn btn-sm" id="btnLastSlide" title="Last Slide (End)">
+          <i class="fa-solid fa-forward-step"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Thumbnail Drawer -->
+    <div class="thumbnail-drawer" id="thumbnailDrawer">
+      <div class="thumbnail-strip" id="thumbnailStrip">
+        <!-- Thumbnails populated via JS -->
+      </div>
+    </div>
+  </footer>
+
+  <!-- Grid View Modal -->
+  <div class="modal-backdrop" id="gridModal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-grip"></i> All Slides Overview (34 Slides)</h2>
+        <button class="btn-close" id="btnCloseGridModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-container" id="gridContainer">
+          <!-- Grid items populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
